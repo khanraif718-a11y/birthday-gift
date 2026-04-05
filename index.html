@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Beautiful!</title>
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-white: #fff5f7;
+            --accent-gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-white);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* Floating Balloon Styles */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 70px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 1;
+            animation: float Up 8s ease-in infinite;
+        }
+
+        .balloon::before {
+            content: "▲";
+            position: absolute;
+            bottom: -10px;
+            left: 18px;
+            color: var(--primary-pink);
+            font-size: 10px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Main Content Card */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+            border: 2px dashed var(--primary-pink);
+        }
+
+        h1 {
+            color: var(--primary-pink);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d63384;
+            animation: fadeIn 2s;
+        }
+
+        button {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff5c8a;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container"></div>
+
+    <div class="card">
+        <h1>Happy Birthday! 🎂</h1>
+        <p>To the most incredible person in my world. You make every day feel like a celebration just by being you.</p>
+        
+        <button onclick="revealSurprise()">Click for a Surprise</button>
+        
+        <div id="surprise" class="hidden-message">
+            💖 I love you more than all these balloons combined! 💖
+            <br><br>
+            ✨ May your day be as bright as your smile! ✨
+        </div>
+    </div>
+
+    <script>
+        // Create random balloons
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Random position and color
+            const colors = ['#ff85a1', '#ffb3c1', '#ffc2d1', '#fb6f92', '#ffd700'];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            
+            container.appendChild(balloon);
+
+            // Remove balloon after animation
+            setTimeout(() => {
+                balloon.remove();
+            }, 8000);
+        }
+
+        // Generate balloons every 500ms
+        setInterval(createBalloon, 500);
+
+        function revealSurprise() {
+            const msg = document.getElementById('surprise');
+            msg.style.display = 'block';
+            // Optional: add a tiny vibration effect or sound
+        }
+    </script>
+</body>
+</html>
